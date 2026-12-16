@@ -1,3 +1,3 @@
-export function soma(a:any,b:any){
-    return a+b
+export function soma(a: number, b: number) {
+  return a + b;
 }
