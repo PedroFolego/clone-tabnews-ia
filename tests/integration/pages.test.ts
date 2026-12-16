@@ -7,8 +7,10 @@ describe("GET /", () => {
     const response = await fetch(`${baseUrl}/`);
     const body = await response.text();
 
+    const heading = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.trim();
+
     expect(response.status).toBe(200);
-    expect(body).toContain("Em construção");
+    expect(heading).toBe("Em construção");
   });
 });
 
