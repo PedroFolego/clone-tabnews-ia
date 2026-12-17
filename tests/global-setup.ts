@@ -34,6 +34,10 @@ async function waitForServer(server: ChildProcess) {
 }
 
 export default async function setup(project: TestProject) {
+  // `next start` roda em modo produção e não lê o .env.development sozinho;
+  // o servidor herda estas variáveis do processo do Vitest.
+  process.loadEnvFile(".env.development");
+
   const server = spawn(
     "node_modules/.bin/next",
     ["start", "--port", String(PORT)],

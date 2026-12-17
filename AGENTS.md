@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Testes e2e obrigatórios por rota
+
+Toda rota (páginas e `src/app/api/**/route.ts`) precisa de pelo menos um teste e2e em `tests/integration/`, espelhando o caminho da rota (ex.: `GET /api/v1/status` → `tests/integration/api/v1/status/get.test.ts`).
+
+- O teste faz `fetch` no servidor real (`next start`, iniciado em `tests/global-setup.ts`) usando `inject("baseUrl")`.
+- Nada de mocks de banco: o servidor fala com o PostgreSQL de verdade, que roda no Docker (`infra/compose.yaml`, credenciais em `.env.development`).
+- `npm test` sobe o banco (`services:up`), faz o build e roda o Vitest. Uma rota nova só está pronta quando o teste dela passa em `npm test`.

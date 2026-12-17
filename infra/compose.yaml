@@ -1,0 +1,17 @@
+services:
+  database:
+    container_name: postgres-dev
+    image: postgres:19.0-alpine
+    env_file:
+      - ../.env.development
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB} -h localhost",
+        ]
+      interval: 1s
+      timeout: 3s
+      retries: 30
