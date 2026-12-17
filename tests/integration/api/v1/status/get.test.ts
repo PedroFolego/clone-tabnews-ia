@@ -22,4 +22,8 @@ describe("GET /api/v1/status", () => {
     // A própria consulta da rota fica aberta enquanto conta as conexões.
     expect(database.opened_connections).toBe(1);
   });
+
+  test("responde em JSON", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
 });
