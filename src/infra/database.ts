@@ -1,6 +1,12 @@
-import { Client, type QueryConfig } from "pg";
+import { Client, type ClientConfig, type QueryConfig } from "pg";
 
-function getClientConfig() {
+function getClientConfig(): ClientConfig {
+  // Na Vercel a conexão vem pronta em DATABASE_URL; localmente usamos as
+  // variáveis separadas do .env.development.
+  if (process.env.DATABASE_URL) {
+    return { connectionString: process.env.DATABASE_URL };
+  }
+
   return {
     host: process.env.POSTGRES_HOST,
     port: Number(process.env.POSTGRES_PORT),
