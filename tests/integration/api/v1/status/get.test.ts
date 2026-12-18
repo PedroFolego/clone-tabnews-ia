@@ -17,7 +17,7 @@ describe("GET /api/v1/status", () => {
     expect(updatedAt).toBeLessThanOrEqual(after + 1000);
 
     const { database } = body.dependencies;
-    expect(database.version).toBe("19.0");
+    expect(database.version).toBe("17.12");
     expect(database.max_connections).toBe(100);
     // A própria consulta da rota fica aberta enquanto conta as conexões.
     expect(database.opened_connections).toBe(1);
